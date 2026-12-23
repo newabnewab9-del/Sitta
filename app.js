@@ -81,6 +81,8 @@ function more(){
   if(!h) return;
   const a=el('article');
   a.append(el('small',`حديث رقم ${h.hadithnumber}`), el('p',h.text));
+    const g=(h.grades||[]).map(x=>`${x.name}: ${x.grade}`).join(' | ');
+  if(g){const s=el('small',g);s.dir='ltr';s.style.display='block';a.append(s);}
   const nav=el('div');
   nav.style.cssText='display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:0;padding:10px;background:var(--bg)';
   const prev=el('button','السابق'), next=el('button','التالي');
