@@ -16,3 +16,4 @@ article{background:var(--card);padding:16px;margin-bottom:12px;border-right:4px 
 article p{font-size:1.25rem;line-height:2.1;margin:8px 0}
 article small{opacity:.75}
 .more{width:100%}
+header, main { width: 100%; }
