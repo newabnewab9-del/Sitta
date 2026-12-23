@@ -17,3 +17,5 @@ article p{font-size:1.25rem;line-height:2.1;margin:8px 0}
 article small{opacity:.75}
 .more{width:100%}
 header, main { width: 100%; }
+#tools{grid-template-columns:minmax(0,1fr)}
+#tools select,#tools input{width:100%;min-width:0}
