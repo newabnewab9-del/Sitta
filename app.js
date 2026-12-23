@@ -75,3 +75,19 @@ $('sec').onchange=filter;
 $('back').onclick=home;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 home();
+function more(){
+  const main=$('main'), h=list[shown];
+  main.replaceChildren();
+  if(!h) return;
+  const a=el('article');
+  a.append(el('small',`حديث رقم ${h.hadithnumber}`), el('p',h.text));
+  const nav=el('div');
+  nav.style.cssText='display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:0;padding:10px;background:var(--bg)';
+  const prev=el('button','السابق'), next=el('button','التالي');
+  prev.disabled=shown===0;
+  next.disabled=shown===list.length-1;
+  prev.onclick=()=>{shown--;more();scrollTo(0,0);};
+  next.onclick=()=>{shown++;more();scrollTo(0,0);};
+  nav.append(prev, el('span',`${shown+1} / ${list.length}`), next);
+  main.append(a, nav);
+}
